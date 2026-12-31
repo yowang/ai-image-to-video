@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kling 4.5 Camera Movement Guide for Image-to-Video: Orbits, Push-Ins, and Tracking Shots</title>
+  <meta name="description" content="Cover the corner column of the courtyard with your thumb and play the shot again. Can you still tell the camera is moving? In a shallow orbit down the colonnade…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Kling 4.5 Camera Movement Guide for Image-to-Video: Orbits, Push-Ins, and Tracking Shots">
+  <meta property="og:description" content="Cover the corner column of the courtyard with your thumb and play the shot again. Can you still tell the camera is moving? In a shallow orbit down the colonnade…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kling 4.5 Camera Movement Guide for Image-to-Video: Orbits, Push-Ins, and Tracking Shots">
+  <meta name="twitter:description" content="Cover the corner column of the courtyard with your thumb and play the shot again. Can you still tell the camera is moving? In a shallow orbit down the colonnade…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Kling 4.5 Camera Movement Guide for Image-to-Video: Orbits, Push-Ins, and Tracking Shots",
+  "description": "Cover the corner column of the courtyard with your thumb and play the shot again. Can you still tell the camera is moving? In a shallow orbit down the colonnade…",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Kling 4.5 Camera Movement Guide for Image-to-Video: Orbits, Push-Ins, and Tracking Shots</h1>
+          <p class="meta">Published <time datetime="2026-12-31">31 December 2026</time>.</p>
+        </header>
+
+<p>Cover the corner column of the courtyard with your thumb and play the shot again. Can you still tell the camera is moving? In a shallow orbit down the colonnade, you should see the next column slide out from behind your thumb. If the arches stay put, lift your thumb. You might catch the corner column bending sideways to make room for the reveal.</p>
+
+<p>To direct that move, start with the gap between two columns. Pick a view down the colonnade where the corner column almost hides the next one. Five seconds later you want to see a thin strip of sunlit plaster between them. Now you have a reason to orbit, a direction to travel and a place to stop.</p>
+
+<h2>Decide what the last frame needs to show</h2>
+
+<p>Try the same exercise with a photograph of a bookstore on a rainy afternoon. If the next cut takes us inside, I’d push in until the warm display fills the frame. If we’re following someone down the street, I’d track sideways past the window and let a wooden upright wipe across the picture. Both shots can start on exactly the same patch of wet glass. They tell different stories about whether we’re going in. Put the next shot beside the still before writing a prompt. Which bit of the window should your eye land on just before the cut?</p>
+
+<p>Crop a photo you own to the delivery format first. Kling takes the aspect ratio from the starting image, so leave room for that upright to travel. To <a href="https://mixvio.ai/tools/image-to-video">direct orbits and tracking shots from a single still photo</a>, choose Kuaishou’s Kling 4.5 Preview in MixVio’s Image to Video tool. Load the crop as the start frame and keep the five-second 480p Draft setting for the first pass.</p>
+
+<h2>Orbit the corner column to open up the arch</h2>
+
+<p>Imagine looking through the miniature camera on the circular track. Aim at the terracotta column where the two flights of steps meet. A short roll along the rail changes how much of the plaster wall you can see through the arch. For the start frame, use a photograph taken from the camera’s viewpoint, with the rig out of shot.</p>
+
+<figure><img src="images/img-1.jpg" alt="Miniature cinema camera on a circular track around a sunlit courtyard with terracotta columns, plaster arches and corner steps" /><figcaption><em>Keep the corner column centered as the camera rolls along the curved rail. Watch for a strip of sunlit plaster between the terracotta columns under the arch.</em></figcaption></figure>
+
+<p>If the next column just peeks out on the right, try this prompt.</p>
+
+<p>“Travel slowly to the right in a shallow arc around the corner column. Keep it centered at the same size. The next column beneath the arch comes into view on the right. Ease to a stop as a sliver of sunlit wall appears between the columns. Quiet afternoon air.”</p>
+
+<p>As the camera moves right, it turns left to keep the corner column centered. The columns farther back appear to slide right behind it. A straight slide to the right with the lens pointing straight ahead would send the whole scene drifting left. That’s why the prompt specifies which side of the column opens up.</p>
+
+<p>Lift your thumb and check the steps. The base of the column should stay planted at the corner. If it skates along a step or the arch stretches like rubber, shorten the arc. I’d settle for a sliver of daylight here. A wider sweep asks the model to invent the view around the corner. For an architectural tour, I’d cut to a second photograph taken from that side.</p>
+
+<h2>Two ways past a rainy bookstore window</h2>
+
+<h3>Push in to bring the viewer closer</h3>
+
+<p>Pick a bead of water clinging to the edge of the pane and a book well behind it. As the camera approaches, the bead should grow faster than the book. If everything enlarges at the same rate, you could get much the same effect by scaling up the still in an edit.</p>
+
+<p>“Move slowly forward at window height, square to the bookstore glass. Let the wooden edges spread toward the sides of the frame. Keep the warm display centered. Stop outside the glass with a narrow strip of sill still visible. Soft rain taps against the window.”</p>
+
+<p>That strip of sill gives you a stopping point. Leave it out and a promising push can carry straight through the pane and turn into an unplanned tour of the shop. If you have a second photograph taken a step closer, you can supply it as the optional end frame. Check that the camera was at the same height for both photos, or you may get a dip on the way in.</p>
+
+<figure><img src="images/img-2.jpg" alt="Straight brass slider on dark slate pointing toward a rain-speckled miniature bookstore window with a blank wooden sign and warm interior" /><figcaption><em>The brass slider points straight at the wet window for a push-in. Turn it parallel to the storefront for a tracking shot past the same display.</em></figcaption></figure>
+
+<h3>Track sideways to reveal a book</h3>
+
+<p>For the second take, choose a book partly hidden behind a window upright. You need a little of the cover visible on the right so you can recognize it as the camera passes.</p>
+
+<p>“Track right parallel to the storefront at walking pace. Keep the lens square to the glass and the camera at a steady height. The near wooden upright slides left across the books, uncovering the rest of the cover. Keep the shop lights steady and the rain soft.”</p>
+
+<p>Watch the instant the wood clears the cover. The upright should travel left faster than the books behind it. That difference in apparent speed is parallax. If the wood bows around the book, shorten the track.</p>
+
+<p>Rest a finger beside the sill on screen. If the sill bobs, replace “at walking pace” with “on a level slider at constant speed.”</p>
+
+<p>When <a href="https://mixvio.ai/">testing multiple video engines inside MixVio</a>, give Kling 4.5 Preview and HappyWan the same bookstore crop, five seconds and identical directions. Compare the moment the cover clears in each take. I’d pick the one that leaves a clean half second to see the book before the cut, even if the other has prettier reflections.</p>
+
+<h2>What earns a 1080p render?</h2>
+
+<p>Play the draft at normal speed, then scrub to three points in your editor.</p>
+
+<ul>
+<li>At 0:00, compare the opening frame with the original crop. Note where the steps meet the base of the column or where the upright meets the sill.</li>
+<li>At 0:02.5, step through the overlap frame by frame. Watch for a kink in the terracotta column’s straight edge or a book spine that sticks to the passing wood.</li>
+<li>At 0:04.5, watch the final half second through to the cut. Reject a little reverse move that hides the detail you just revealed.</li>
+</ul>
+
+<p>Listen on headphones. Kling generates stereo audio on every take at no extra charge. If the rain suddenly goes quiet as we approach the glass, it sounds like we’ve stepped indoors. Save that change for the cut to the interior.</p>
+
+<p>Kling 4.5 Preview offers two resolutions on MixVio, 480p Draft and 1080p HD. Uploads and results are private by default, and MixVio adds no plan watermark to exports.</p>
+
+<p>At MixVio’s launch rate, a five-second draft costs 9 credits. Render 1080p costs another 35, bringing one approved take to 44 credits. Both bookstore drafts plus one HD render come to 53 credits. Check the upfront quote before generating. A failed run costs zero credits. A completed shot you decide against still counts.</p>
+
+<p>Use Render 1080p while the draft upgrade window is open. It saves a separate HD file and locks the motion, prompt and duration. Check the cut first. If the book appears just as the edit takes it away, spend the next 9 credits on a draft that gets there sooner.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2026-12-31">31 December 2026</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

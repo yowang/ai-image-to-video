@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Direct Multi-Shot Videos in One Kling 4.5 Generation</title>
+  <meta name="description" content="Most AI video pipelines still break at the edit. You generate a five-second opener, roll another clip for the reverse angle, and spend an afternoon hiding why the…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/direct-multi-shot-videos-kling-4-5/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="How to Direct Multi-Shot Videos in One Kling 4.5 Generation">
+  <meta property="og:description" content="Most AI video pipelines still break at the edit. You generate a five-second opener, roll another clip for the reverse angle, and spend an afternoon hiding why the…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/direct-multi-shot-videos-kling-4-5/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Direct Multi-Shot Videos in One Kling 4.5 Generation">
+  <meta name="twitter:description" content="Most AI video pipelines still break at the edit. You generate a five-second opener, roll another clip for the reverse angle, and spend an afternoon hiding why the…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/direct-multi-shot-videos-kling-4-5/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/direct-multi-shot-videos-kling-4-5/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Direct Multi-Shot Videos in One Kling 4.5 Generation",
+  "description": "Most AI video pipelines still break at the edit. You generate a five-second opener, roll another clip for the reverse angle, and spend an afternoon hiding why the…",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/direct-multi-shot-videos-kling-4-5/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/direct-multi-shot-videos-kling-4-5/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>How to Direct Multi-Shot Videos in One Kling 4.5 Generation</h1>
+          <p class="meta">Published <time datetime="2027-01-01">1 January 2027</time>.</p>
+        </header>
+
+<p>Most AI video pipelines still break at the edit. You generate a five-second opener, roll another clip for the reverse angle, and spend an afternoon hiding why the sun moved forty degrees between cuts. Wardrobe shifts, grain drifts, and room tone snaps at every splice.</p>
+
+<p>Kuaishou’s Kling 4.5 Preview shifts the basic unit from an isolated clip to a continuous scene. With 3-to-45-second single-pass runs, a 22,000-character prompt budget, and always-on native two-channel stereo audio, you can direct multiple setups inside one generation—provided you write like a working director.</p>
+
+<h2>Structure Your Prompt Like a Timed Beat Sheet</h2>
+
+<p>Single-paragraph prompts leave multi-shot timing ambiguous; without timestamps and cut cues, the model guesses when to hold and when to edit. Split your prompt into a compact global header followed by timed beats.</p>
+
+<p>Lock every constant once in the header: location, time of day, light direction, wardrobe, hero prop, screen direction, film grain, and base ambience. Then map three to five beats with shot sizes, camera moves, and action cues at each cut. Here is a 28-second mountain cyclist dawn sequence:</p>
+
+<ul>
+  <li><strong>Global header:</strong> Alpine switchback road at sunrise; low light from front-right with golden rim light and cool valley shadows; cyclist in a cream jersey with dark chest bands, dark shorts, and helmet riding a vintage steel road bike consistently left-to-right (screen-right); 35mm grain and alpine wind.</li>
+  <li><strong>0–6s (Wide establishing):</strong> High locked wide shot of the switchback road at sunrise; in the generated scene, the lone cyclist enters on the lower turn climbing screen-right.</li>
+  <li><strong>6–14s (Full-rider tracking):</strong> Low three-quarter tracking shot showing the full cyclist and steel bike climbing screen-right out of the saddle, ending on the shifter click at 14 seconds.</li>
+  <li><strong>14–20s (Tight rear-wheel insert):</strong> Hard cut to rear wheel—backlit close-up on spinning silver spokes, chain, and derailleur catching sunrise flare right on the metallic gear click.</li>
+  <li><strong>20–28s (Wide summit vista):</strong> Wide alpine vista over sunlit ridges and valley mist; in the generated shot, the cyclist crests screen-right past a low stone guardrail into open sun.</li>
+</ul>
+
+<figure>
+  <img src="images/img-1.jpg" alt="Overhead photograph of a clean oak workbench with four glossy reference prints laid left to right beside a thin brass pointer: a sunrise switchback road, a full cyclist climbing screen-right on a steel bike, a backlit rear wheel close-up, and an alpine summit vista" />
+  <figcaption><em>Four planning prints—switchback road, full rider, rear wheel, and summit vista—map the scale jumps for your beat sheet, while the cyclist’s entry and guardrail cresting are written as motion directions in the prompt.</em></figcaption>
+</figure>
+
+<p>Each beat shifts scale decisively—wide landscape to full three-quarter rider to tight rear-wheel insert to wide summit—giving clear visual separation at every cut. Because Kling 4.5 Preview supports Text to Video ratios from 21:9 and 16:9 to 9:16, choose your aspect ratio before writing camera distances.</p>
+
+<h2>Prototype in 480p Draft Before Committing to 1080p HD</h2>
+
+<p>Sharp beat sheets still take iteration. A cut may arrive early, cadence may rush, or an edit may soften into a morph on take one, so treating early passes as pre-vis protects budget. For locked bookends, switch to Image to Video and upload a start photo plus an optional end photo (JPEG, PNG, or WebP, at least 300 by 300 pixels, up to 30 MB), tagged @image_1 and @image_2; keyframes add zero credits and the output follows your photo’s aspect ratio.</p>
+
+<p>Inside MixVio’s private workspace, you can <a href="https://mixvio.ai/models/kling-4-5">generate a multi-shot 45-second sequence with native audio</a> in Kling 4.5 Preview’s default 480p Draft mode before risking HD credits. Under MixVio’s 50% launch sale, runs cost 6 to 311 credits (11 to 621 list), with exact quotes shown upfront and failed runs releasing reserved credits at zero cost. For a 45-second master, direct 1080p HD costs 311 credits upfront, while a 480p Draft (78 credits) plus its 1080p HD upgrade (311 credits) totals 389 credits (78 + 311). Spending 78 credits on a draft lets you reject weak takes before paying 311 credits for HD; shorter draft tests start at 6 credits (3s), 9 credits (5s), or 18 credits (10s).</p>
+
+<p>Once a draft passes review, click Render 1080p while the draft upgrade window stays open. That upgrades the exact take—retaining the original motion, prompt, and duration without re-rolling the seed—and saves the 1080p MP4 separately while keeping the 480p draft in your library. Because upgrading is billed separately at the 1080p rate and draft windows expire, lock approved takes promptly; script or duration changes require a new 480p draft.</p>
+
+<h2>Direct Camera Blocking and Sound Bridges Across Cuts</h2>
+
+<p>Multi-shot edits hold together when camera geometry, lighting direction, and ambient acoustics stay faithful to the same physical space. Assign one clear camera move per beat with plain direction and speed—never stack conflicting verbs like a whip pan and smooth crane lift into four seconds.</p>
+
+<p>Kling 4.5 Preview co-generates native two-channel stereo audio automatically at zero surcharge—covering multilingual dialogue, lip-sync, foley, ambience, and score—with no mute toggle. Write explicit sound bridges so acoustics carry across edits instead of resetting.</p>
+
+<p>Here is a 30-second rainy jazz cafe scene built from a curved dolly opener, an over-the-shoulder exchange, and a hand-and-cup insert:</p>
+
+<ol>
+  <li><strong>0–12s (Curved dolly tracking):</strong> Arc right along a curved track around a cozy jazz cafe. Brass pendants warm dark wooden tables, rain streaks across backlit windows, and an upright bass leans in the corner. Audio: steady rain on glass, soft upright bass and brushed snare.</li>
+  <li><strong>12–21s (Over-the-barista’s-shoulder medium):</strong> Shoot over the barista’s shoulder toward a seated patron by the window, brass pendants blurred behind them on a slow push-in. The barista sets an espresso cup on the saucer; once it touches down, the patron looks up and says, “Thank you.” Audio: rain and upright bass carry across the cut beneath the porcelain clink and spoken line.</li>
+  <li><strong>21–30s (Hand-and-cup insert):</strong> Cut tight to a hand-and-cup insert as the patron’s fingers lift the steaming cup beside rain-streaked glass catching headlights. Audio: rain and upright bass carry across the second cut while a muted trumpet phrase enters and resolves.</li>
+</ol>
+
+<figure>
+  <img src="images/img-2.jpg" alt="Cinema studio photograph of a miniature camera dolly on curved aluminum track circling a lit architectural diorama of a cozy jazz cafe interior with glowing brass pendants, rainy backlit windows, wooden tables, and an upright bass" />
+  <figcaption><em>The curved aluminum dolly diorama illustrates the opening camera arc around the rain-lit jazz cafe, while the follow-up cuts, dialogue timing, and continuous rain-and-bass sound bridge are written as prompt instructions.</em></figcaption>
+</figure>
+
+<p>Framing over the barista’s shoulder keeps the patron’s mouth clearly visible on “Thank you,” syncing lip movement with the porcelain clink while rain and upright bass bind both cuts.</p>
+
+<h2>How to Audit a 480p Draft Before Upgrading</h2>
+
+<ul>
+  <li><strong>Scrub the cut and verify triggers:</strong> On the cycling draft, scrub across 14 seconds to check that the rider stays moving screen-right and the rear-wheel insert starts on the gear click. If the shot drifts across the cut, end the tracking beat cleanly on the shift, start Beat 3 with “Hard cut to rear wheel,” and run a new 480p draft rather than upgrading a soft edit.</li>
+  <li><strong>Cap beat density:</strong> Three to five beats across 25 to 45 seconds let motion and sound settle; cramming eight rapid cuts into one pass still risks pacing drift and compressed transitions.</li>
+  <li><strong>Keep moving frames uncluttered:</strong> Reserve subtle expressions and hand detail for steadier close-ups instead of sweeping past dense text or signage mid-move.</li>
+  <li><strong>Check audio on headphones:</strong> Verify dialogue lip-sync, sound bridges, and ambience on the 480p Draft; click Render 1080p only after both cuts and audio pass.</li>
+</ul>
+
+<h2>Honest Trade-Offs and When to Switch Routes</h2>
+
+<p>Kling 4.5 Preview renders 480p Draft and 1080p HD only—no 720p tier and no native 4K export. For a native-4K brief, switch to Kling 4.0 or Seedance 2.6 in the same MixVio workspace; upscaling a locked 1080p master works only when the client accepts an upscaled deliverable.</p>
+
+<p>It also supports start and optional end photos only—no middle keyframes, saved Elements, Voice libraries, or multi-file Reference-to-Video packs. For projects needing three or more character, product, or location references, route to HappyWan, Seedance 2.6, Muse Video 2, or Kling 4.0. Because stereo audio stays active by default, mute silent edits in post.</p>
+
+<p>Follow one clear decision rule before clicking Render 1080p: upgrade only when every cut holds screen direction, every sound bridge clears the edit, and the script needs no further revisions—otherwise adjust the beat sheet and re-draft first.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-01">1 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

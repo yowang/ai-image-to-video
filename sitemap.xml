@@ -8,13 +8,19 @@
   </url>
   <url>
     <loc>https://yowang.github.io/ai-image-to-video/articles/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yowang.github.io/ai-image-to-video/articles/camera-movement-guide-i2v-kling-4-5/</loc>
     <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

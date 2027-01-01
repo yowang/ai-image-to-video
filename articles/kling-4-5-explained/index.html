@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kling 4.5 Explained: Key Features, Specs, and What Actually Changed</title>
+  <meta name="description" content="At 30 seconds, a woman on a foggy pier lifts her hand to wave at a passing ferry. Give her another six seconds. The ferry clears the frame, her hand stays up, and…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Kling 4.5 Explained: Key Features, Specs, and What Actually Changed">
+  <meta property="og:description" content="At 30 seconds, a woman on a foggy pier lifts her hand to wave at a passing ferry. Give her another six seconds. The ferry clears the frame, her hand stays up, and…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kling 4.5 Explained: Key Features, Specs, and What Actually Changed">
+  <meta name="twitter:description" content="At 30 seconds, a woman on a foggy pier lifts her hand to wave at a passing ferry. Give her another six seconds. The ferry clears the frame, her hand stays up, and…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Kling 4.5 Explained: Key Features, Specs, and What Actually Changed",
+  "description": "At 30 seconds, a woman on a foggy pier lifts her hand to wave at a passing ferry. Give her another six seconds. The ferry clears the frame, her hand stays up, and…",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/kling-4-5-explained/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Kling 4.5 Explained: Key Features, Specs, and What Actually Changed</h1>
+          <p class="meta">Published <time datetime="2027-01-01">1 January 2027</time>.</p>
+        </header>
+
+<p>At 30 seconds, a woman on a foggy pier lifts her hand to wave at a passing ferry. Give her another six seconds. The ferry clears the frame, her hand stays up, and we see a second figure on the opposite bank waving back. Cut on the boat and she’s saying goodbye to a passenger. Hold on the water and you discover who she came to meet.</p>
+
+<p>That little scene fits inside one generation with Kuaishou’s Kling 4.5 Preview. The previous model, Kling 4.0, tops out at 30 seconds. The new ceiling is 45 seconds, enough to let the ferry pass without having to match its speed, the density of the fog and the angle of the woman’s wrist across two separately generated clips. The trade-off is a lower resolution ceiling and fewer ways to specify what happens in the middle.</p>
+
+<h2>What changes between Kling 4.0 and 4.5?</h2>
+
+<p>Kling 4.0 can deliver 4K and accepts middle keyframes. With 4.5 Preview, you can supply pictures of the opening and closing compositions, then direct the intervening action in a prompt of up to 22,000 characters. You can also try the whole sequence at 480p and keep the motion of a good take when you render it at 1080p. For an editor, that last change may matter more than the extra 15 seconds.</p>
+
+<p>To try the harbor scene, set the duration to 36 seconds in <a href="https://mixvio.ai/models/kling-4-5">Kling 4.5 Preview on MixVio</a>. The controls open at five seconds in 480p Draft. You can choose any whole number of seconds from 3 to 45. Start with the wide shot of morning fog in the storyboard below, cut closer to the walking silhouette, then settle into a view over her shoulder. Keep the camera still once the ferry enters. Its hull does the work of hiding the far bank. A pan following the boat risks taking the second figure out of frame just as the audience needs to see it.</p>
+
+<figure>
+  <img src="images/img-1.jpg" alt="A wordless harbor storyboard in an open binder beside a matte camera lens, studio headphones and a tuning fork on a sunlit desk overlooking the city" />
+  <figcaption><em>Morning fog, a walking silhouette and a passing ferry fill the director’s storyboard. The tuning fork and headphones hint at the missing piece of the paper sequence. We should hear the ferry before we see it.</em></figcaption>
+</figure>
+
+<h2>What belongs in the prompt?</h2>
+
+<p>Text to Video starts with a written prompt and defaults to a 16:9 frame. That wide composition leaves room for the ferry to travel. For a vertical 9:16 version, I’d put the woman low in the foreground and the opposite landing near the top of the frame. Now the eye has a short distance to travel from one raised hand to the other.</p>
+
+<p>Choose Image to Video if you already have a photograph of the pier you have permission to use. Supply a start frame and, optionally, an end frame. Use JPEG, PNG or WebP files at least 300 pixels on each side and no larger than 30 MB apiece. The aspect ratio follows the source photo, so crop it first. In the motion prompt, you can refer to the start as @image_1 and the end as @image_2. I’d use that second image to mark the precise spot where the distant figure should appear.</p>
+
+<p>With either approach, write down the order of events before adding camera or lighting detail. Here’s how I’d break up the 36 seconds.</p>
+
+<ol>
+  <li>First 10 seconds. Open on the empty pier in morning fog. Footsteps on damp boards grow louder. Cut to a woman walking toward the railing.</li>
+  <li>Next 20 seconds. A low engine note builds. Look over her shoulder as a ferry crosses from left to right. She raises one hand just before the stern passes.</li>
+  <li>Final six seconds. Hold the shot. A figure on the far landing returns the wave. The engine fades until we can hear water slapping the pilings.</li>
+</ol>
+
+<h3>Listen for the cut</h3>
+
+<p>Kling 4.5 Preview generates synchronized two-channel stereo audio with the picture. It supports multilingual dialogue, sound effects, ambient sound and music. Audio is always on, with no surcharge and no mute toggle. For a silent deliverable, remove the track in your edit.</p>
+
+<p>Play the draft once with your eyes closed. Can you tell when the woman stops walking? If the footsteps carry on under the engine, give them an explicit ending in the next prompt. The last footfall gives you a cue for the cut to the view over her shoulder.</p>
+
+<h2>From 480p Draft to 1080p HD</h2>
+
+<p>Think of the miniature street in the diptych below. On the soft clay and paper maquette, you can already judge whether a camera rounding the corner will reveal the end of the street too early. On the finished set, you can inspect the streaks of tungsten light reflected in the wet pavement.</p>
+
+<figure>
+  <img src="images/img-2.jpg" alt="A soft-focus clay and paper architectural maquette on the left and a sharply detailed tungsten-lit miniature cinema set with wet pavement on the right" />
+  <figcaption><em>The maquette and the finished miniature illustrate the two review passes. Check the camera path in the 480p draft, then inspect the reflections in the 1080p render.</em></figcaption>
+</figure>
+
+<p>Back at the harbor, freeze the draft just as the stern clears the landing. Look at the gap between the two heads. If the distant figure disappears behind the woman’s shoulder, ask for her silhouette in the left third of the frame and try again.</p>
+
+<p>Once the camera move works, choose Render 1080p while the draft upgrade window is open. The upgrade preserves the original motion, prompt and duration. You get a separate private HD video and keep the 480p draft in your library. If the camera turns the corner too soon, change the direction in the script and run a new draft. Paying for HD will preserve that early turn.</p>
+
+<h2>When does drafting save credits?</h2>
+
+<p>Under the current 50% launch sale, a single generation costs 6–311 credits, down from a list range of 11–621. The low end buys three seconds at 480p. The high end buys 45 seconds at 1080p. Start and end photos cost nothing extra. The HD upgrade carries the full 1080p price, so include both charges when budgeting.</p>
+
+<p>For a ten-second shot, the arithmetic depends on how many takes you expect to try. The workspace at <a href="https://mixvio.ai/">MixVio AI</a> shows the exact credit quote before each run. Here’s what two different shooting plans cost at the sale rates.</p>
+
+<ul>
+  <li>One take you keep immediately costs 69 credits in direct HD. A draft at 18 credits plus the 69-credit upgrade costs 87.</li>
+  <li>Three drafts and one HD upgrade cost 123 credits altogether. Three direct HD attempts cost 207. Picking a favorite at 480p saves 84 credits in this case.</li>
+</ul>
+
+<p>A failed generation costs zero credits. A completed take with a mistimed wave still counts toward your budget. Uploads, prompts and results are private by default, and MixVio adds no plan watermark to video exports. The Free plan requires enough credits to cover the quote and is for noncommercial use.</p>
+
+<h2>When to keep Kling 4.0 on the shortlist</h2>
+
+<p>Kling 4.5 Preview offers neither 720p nor 4K output. It also lacks support for multi-file Reference-to-Video packs. If you need native 4K, compare Kling 4.0 and Seedance 2.6 in the same workspace. If the brief includes a location photo, a rehearsal video and a recording of the ferry engine, Seedance 2.6 and HappyWan can take all three kinds of reference together.</p>
+
+<p>For the pier scene, I’d ask one question before choosing a model. Does the woman have to raise her hand at the exact instant the stern crosses a particular piling? If the director has drawn that frame and the cut depends on it, I’d split the scene and use the drawing as a middle keyframe in Kling 4.0. If the audience simply needs time to spot the answering wave, I’d keep those last six seconds in the same take.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-01">1 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

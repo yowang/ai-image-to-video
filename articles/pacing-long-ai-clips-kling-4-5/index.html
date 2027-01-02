@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacing Long AI Clips in Kling 4.5: Avoiding the Mid-Video Slowdown</title>
+  <meta name="description" content="Five-second AI video clips are forgiving: one clear gesture, a modest camera move, and a clean light cue can carry the shot. Stretch a single-pass prompt to 20…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/pacing-long-ai-clips-kling-4-5/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Pacing Long AI Clips in Kling 4.5: Avoiding the Mid-Video Slowdown">
+  <meta property="og:description" content="Five-second AI video clips are forgiving: one clear gesture, a modest camera move, and a clean light cue can carry the shot. Stretch a single-pass prompt to 20…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/pacing-long-ai-clips-kling-4-5/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pacing Long AI Clips in Kling 4.5: Avoiding the Mid-Video Slowdown">
+  <meta name="twitter:description" content="Five-second AI video clips are forgiving: one clear gesture, a modest camera move, and a clean light cue can carry the shot. Stretch a single-pass prompt to 20…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/pacing-long-ai-clips-kling-4-5/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/pacing-long-ai-clips-kling-4-5/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Pacing Long AI Clips in Kling 4.5: Avoiding the Mid-Video Slowdown",
+  "description": "Five-second AI video clips are forgiving: one clear gesture, a modest camera move, and a clean light cue can carry the shot. Stretch a single-pass prompt to 20…",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/pacing-long-ai-clips-kling-4-5/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/pacing-long-ai-clips-kling-4-5/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Pacing Long AI Clips in Kling 4.5: Avoiding the Mid-Video Slowdown</h1>
+          <p class="meta">Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+        </header>
+
+<p>Five-second AI video clips are forgiving: one clear gesture, a modest camera move, and a clean light cue can carry the shot. Stretch a single-pass prompt to 20, 30, or 45 seconds, however, and the middle third often loses momentum. Camera movement can flatten into aimless drift, hands can linger on unfinished motions, and background acoustics can blur into steady wash before the final beat resumes.</p>
+
+<p>That slowdown is usually a scripting gap rather than an unavoidable flaw in long-clip generation. Many long prompts load concrete action into the opening sentence, jump to a closing payoff, and fill the middle with mood adjectives. If the shears stop and the paper stays flat, check whether the prompt gives the florist a next action. Without clear physical changes and sound shifts across the center of the timeline, the middle seconds have little to do.</p>
+
+<h2>Why the Middle Third Stalls in 20-to-45-Second Generations</h2>
+
+<p>Kuaishou’s Kling 4.5 Preview supports continuous whole-second clips from 3 to 45 seconds (defaulting to 5 seconds, with no auto-duration mode) and prompts up to 22,000 characters. That deep character ceiling exists so editors can write timed physical choreography rather than stretching a two-sentence concept across half a minute. Both Text-to-Video and Image-to-Video support long runs: Image-to-Video takes a Start Frame and optional End Frame (inheriting the start photo’s ratio, or the end photo if end-only). If you open MixVio’s general Image to Video tool instead of the dedicated model page, the picker defaults to HappyWan, so switch to Kling 4.5 Preview first.</p>
+
+<p>Locking both a Start Frame (@image_1) and an End Frame (@image_2) anchors the edges, yet keyframes alone leave the center unscripted because Kling 4.5 Preview does not accept middle keyframes. When editors <a href="https://mixvio.ai/models/kling-4-5">pace longer single-pass AI clips on MixVio’s Kling 4.5 route</a>, the written script carries the entire central span. Grouping physical cues more densely through the middle—wide setup at the open, tighter clusters of action at the center, and a clean release at the end—gives that span concrete checkpoints to hit.</p>
+
+<figure>
+  <img src="images/img-1.jpg" alt="Brushed-brass cylindrical weights and frosted glass pebbles arranged along a carved pale walnut groove in warm window shadows, clustered more tightly toward the center" />
+  <figcaption><em>The brass weights and glass pebbles bunch together in the middle, where the florist sets down the shears, gathers the stems and folds the paper.</em></figcaption>
+</figure>
+
+<h2>Using a 6-to-10-Second Beat Cadence as a Starting Point</h2>
+
+<p>A practical starting point for a 20-to-45-second script is dividing the runtime into 6-to-10-second windows. Quiet holds still have their place, yet starting around six to ten seconds per beat keeps unscripted gaps from swallowing the middle third. Within each window, specify three directives:</p>
+
+<ul>
+  <li><strong>An irreversible physical verb with prop contact:</strong> Replace passive states (“examines the bench”) with visible changes—snapping shears through woody stalks, folding heavy paper corners, or sliding a parcel across wood.</li>
+  <li><strong>A motivated camera adjustment:</strong> Skip open-ended “slow drifting pan” instructions across 35 seconds. Hold a steady medium frame while hands finish a task, then cue a lateral move or push-in when the subject turns or steps forward.</li>
+  <li><strong>An explicit stereo audio transition:</strong> On Kling 4.5 Preview, native two-channel stereo audio is always on at zero credit surcharge with no mute toggle. Cue distinct sounds—metallic snips, crisp paper folds, footsteps on timber, brief lip-synced dialogue, or street murmur—to anchor each window.</li>
+</ul>
+
+<p>Pairing physical handoffs with acoustic cues gives you two synchronized landmarks to verify in draft review, making it obvious whether the middle third held tempo or stalled.</p>
+
+<h2>A Reproducible 30-Second Beat Sheet: The Market Florist Counter</h2>
+
+<p>Consider structuring a 30-second single-pass scene of a street-market florist in an olive linen apron working at a sunlit wooden bench. Splitting the clip into four blocks of 8, 9, 7, and 6 seconds keeps every window inside the six-to-ten-second starting range while giving each beat a new prop state and stereo cue:</p>
+
+<ol>
+  <li><strong>Seconds 0–8 (Setup and rhythmic sound):</strong> Close-medium angle on a weathered workbench covered in bright yellow mimosa branches. The florist grips sturdy stalks and trims stems briskly with metal shears; crisp snips cut cleanly above soft market chatter.</li>
+  <li><strong>Seconds 8–17 (Mid-clip escalation):</strong> Right inside the middle third, change both gesture and sound texture. The florist sets down the shears, gathers the trimmed mimosa onto brown kraft paper, and folds the corners firmly as loose yellow florets scatter across the wood. Dry paper crinkling replaces the shears and keeps hand geometry active.</li>
+  <li><strong>Seconds 17–24 (Camera pivot and vocal beat):</strong> As the florist lifts the bouquet upright, the camera eases laterally into warm backlight facing the counter edge. Stepping forward, the florist offers a brief greeting with synchronized lip-sync and extends the wrapped bouquet across the counter.</li>
+  <li><strong>Seconds 24–30 (Grounded handoff):</strong> A customer’s hand enters from frame right to accept the bouquet as sunlight catches the kraft paper. Let the street noise settle. If you supply @image_2, use a still of the completed handoff.</li>
+</ol>
+
+<figure>
+  <img src="images/img-2.jpg" alt="Sunlit studio flat-lay on travertine showing sequential borderless prints of a florist in an olive apron trimming yellow mimosa stems, folding kraft paper around the bouquet, and passing it across a wooden counter" />
+  <figcaption><em>Trim, wrap, hand over. Each change gives the editor a distinct moment to check.</em></figcaption>
+</figure>
+
+<h2>Scrubbing the 480p Draft Before Spending 1080p Credits</h2>
+
+<p>Even a sharp beat sheet deserves a low-cost timing check before full-resolution rendering. Kling 4.5 Preview supports 480p Draft (default) and 1080p HD only, with no 720p tier. Under the current 50% launch sale (against the 11–621 list range), a 30-second 480p Draft costs 52 credits and a 45-second draft costs 78—roughly a quarter of the 1080p rates of 207 and 311 credits. Shorter pilots start at 6 credits for 3 seconds, with 5-, 10-, and 15-second drafts at 9, 18, and 26 credits (versus 35, 69, and 104 at 1080p).</p>
+
+<p>Before upgrading any 480p Draft, check the middle third first. For 20 seconds, inspect roughly 7–13s. For 30 seconds, inspect 10–20s. For 45 seconds, inspect 15–30s. Watch short pilots in full. Separate an intended hold—such as a calm beat on a finished expression—from a stalled gesture where hands freeze or the camera wanders. Check stereo cues and lip-sync on headphones, and on 20-to-45-second clips, review the final four seconds so the handoff settles cleanly.</p>
+
+<p>If a middle block stalls, tighten its verb and run a fresh 480p draft; script or duration changes always require a new draft, and failed runs release reserved credits at zero cost. Once a draft hits its marks, click Render 1080p while the draft upgrade window is open. That locks the approved motion, prompt, and duration without re-rolling the seed, saves a separate 1080p file in your private workspace without a MixVio plan watermark, and bills separately at the 1080p rate (259 combined credits at 30 seconds; 389 at 45 seconds). Upfront quotes on <a href="https://mixvio.ai/">the MixVio creative platform</a> clarify retry math before spending HD credits: a second 30-second draft brings the total with one HD render to 311 credits, avoiding a mistimed 1080p re-render.</p>
+
+<h2>Knowing When to Cut or Switch Models</h2>
+
+<p>Disciplined pacing respects model boundaries. Kling 4.5 Preview caps single-pass runs at 45 whole seconds; for a 60- or 90-second story, cut separate 30-to-45-second scenes in an external editor, passing an approved end still into the next clip’s Start Frame for cohesive visual flow.</p>
+
+<p>Match reference and resolution needs to the right route. Kling 4.5 Preview accepts start and optional end photos only—not multi-file Reference-to-Video packs, named Elements, or Precision Mode. Shots needing up to 15 photo-and-video references (10 photos plus 5 videos) and saved Elements belong on Kling 4.0, which takes photo and video references only without audio uploads. Combined image, video, and audio reference packs live on HappyWan (up to 70 files: 50 photos, 10 videos, 10 audio), Seedance 2.6 (up to 50 files), or PixVerse V7 (up to 40 files). Muse Video 2 accepts up to 20 images and five audio files. For native 4K deliveries, use Kling 4.0 or Seedance 2.6; MixVio’s AI Video Upscaler enlarges finished 1080p exports and is not native 4K generation.</p>
+
+<p>Start with six-to-ten-second beats built around physical verbs and stereo cues, test timing cheaply at 480p, and commit 1080p credits once the middle third earns its runtime.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-02">2 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

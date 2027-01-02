@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Character Consistency in Kling 4.5: Practical Frame-Locking Tests</title>
+  <meta name="description" content="Generating a single-person clip is straightforward compared with keeping two or more people visually distinct inside one continuous AI-generated take. Over ten…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/multi-character-consistency-kling-4-5/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Multi-Character Consistency in Kling 4.5: Practical Frame-Locking Tests">
+  <meta property="og:description" content="Generating a single-person clip is straightforward compared with keeping two or more people visually distinct inside one continuous AI-generated take. Over ten…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/multi-character-consistency-kling-4-5/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Character Consistency in Kling 4.5: Practical Frame-Locking Tests">
+  <meta name="twitter:description" content="Generating a single-person clip is straightforward compared with keeping two or more people visually distinct inside one continuous AI-generated take. Over ten…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/multi-character-consistency-kling-4-5/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/multi-character-consistency-kling-4-5/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Multi-Character Consistency in Kling 4.5: Practical Frame-Locking Tests",
+  "description": "Generating a single-person clip is straightforward compared with keeping two or more people visually distinct inside one continuous AI-generated take. Over ten…",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/multi-character-consistency-kling-4-5/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/multi-character-consistency-kling-4-5/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Multi-Character Consistency in Kling 4.5: Practical Frame-Locking Tests</h1>
+          <p class="meta">Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+        </header>
+
+<p>Generating a single-person clip is straightforward compared with keeping two or more people visually distinct inside one continuous AI-generated take. Over ten seconds of motion, facial proportions can drift toward an average of the cast, jacket colors can bleed across shoulders, and dialogue can slip off the active speaker’s mouth. Before scheduling a multi-character scene, directors need to match their shot plan to what a model’s input slots can anchor.</p>
+
+<p>Kuaishou’s Kling 4.5 Preview on MixVio runs continuous whole-second clips from 3 to 45 seconds (defaulting to 5 seconds, with no auto duration), supports prompts up to 22,000 characters, and generates always-on two-channel stereo audio. In Image-to-Video mode, it accepts up to two endpoint images: a start photo (@image_1), an optional end photo (@image_2), or an end-only photo. It does not accept multi-file reference packs, saved character Elements, or middle keyframes. Treating that two-frame ceiling as an explicit constraint—and testing takes in 480p drafts first—keeps your budget focused on shots this route handles cleanly.</p>
+
+<h2>Understanding Kling 4.5 Preview’s Two-Frame Ceiling</h2>
+
+<p>Text-to-Video offers seven aspect ratios (auto, 21:9, 16:9, 4:3, 1:1, 3:4, and 9:16), whereas Image-to-Video anchors framing directly to uploaded stills. Both @image_1 and @image_2 accept JPEG, PNG, or WebP files at least 300 × 300 pixels, up to 30 MB each, within a 0.4 to 2.5 aspect ratio. Output framing follows the start photo (or the end photo when only an end still is provided), with no separate aspect override.</p>
+
+<p>Placing your cast together in a clean wide start plate defines relative height, left-right spacing, and wardrobe contrast on frame zero. Adding a matched end plate guides motion toward a defined closing frame—and whether you tag @image_1/@image_2 or @StartFrame/@EndFrame, both aliases point strictly to those two endpoints rather than separate identity slots. Facial details can still drift mid-clip, and rear-view plates like the establishing pair below cannot guide speaking faces; any dialogue take requires front- or three-quarter-facing plates so lip movement can be inspected.</p>
+
+<figure>
+<img src="images/img-1.jpg" alt="Two rear views of hikers in red and navy on a ridge sit left of a brass strip. A closer portrait of the pair and mountain views fan out on the right." />
+<figcaption><em>The wide prints can guide the opening and closing frames. A closer view of the pair and location stills can go into a separate reference pack on a compatible model.</em></figcaption>
+</figure>
+
+<h2>When Endpoint Frames Fit — and When to Switch to Multi-File Packs</h2>
+
+<p>Endpoint frame-locking is a practical starting workflow whenever the cast stays inside one continuous composition—two hikers on an alpine ridge, a bench conversation, or a shared tabletop demo. A third person can share the opening plate too, though more faces inside one frame raise identity-drift risk and require closer 480p inspection.</p>
+
+<p>The real boundary is input structure, not cast count. Switch workflows when a brief depends on separate reference files—closer character portraits, optional individual turnarounds, recurring cast across separate cuts, or video and audio references. Match the sibling route to your actual assets and delivery specs:</p>
+
+<ul>
+<li><strong>Kling 4.0 (photos, videos, and saved Elements):</strong> Supports up to 15 files (10 photos, 5 videos) plus saved Elements across 3–30s clips, up to native 4K. Kling 4.0 does not accept uploaded audio reference files.</li>
+<li><strong>HappyWan, Seedance 2.6, or PixVerse V7 (packs with audio):</strong> For combined photo, video, and audio packs, HappyWan accepts up to 70 files (50 photos, 10 videos, 10 audio; 2–45s), Seedance 2.6 accepts up to 50 files (4–30s, up to native 4K), and PixVerse V7 accepts up to 40 files (3–60s, up to 2K).</li>
+<li><strong>Native 4K deliverables:</strong> Kling 4.5 Preview outputs 480p Draft and 1080p HD only—no 720p or 4K. Native 4K briefs belong on Kling 4.0, Seedance 2.6, or Veo 3.1 Lite; MixVio’s AI Video Upscaler fits only when clients accept an enlarged 1080p master, never as native 4K.</li>
+</ul>
+
+<p>When you need separate views of the cast and location, <a href="https://mixvio.ai/tools/reference-to-video">use multi-image reference packs for multi-character scenes on MixVio</a>. Identity, wardrobe details, and backgrounds can still drift even with multi-file packs, so every take still warrants draft review.</p>
+
+<h2>A Repeatable Frame-Locking Setup and Wardrobe Exercise</h2>
+
+<p>To measure what an end plate contributes on your own cast, run a two-draft comparison before locking prompts. Try two ten-second 480p drafts of the ridge scene. Keep the start plate, dialogue, and camera move the same. Add a matching end plate only to the second draft. At each turn, compare jacket color, face shape, and which mouth moves.</p>
+
+<p>For a separate wardrobe and lighting prep exercise—distinct from the red-man, navy-woman pair in Figure 1—two solo daylight prints can verify garment contrast and overcast exposure before you photograph both actors together in one shared start plate:</p>
+
+<ol>
+<li><strong>Separate silhouettes and fabrics:</strong> Pairing a rust-red waxed canvas jacket on the woman with a deep navy wool coat on the man establishes clear hue and texture boundaries compared with matching neutral coats.</li>
+<li><strong>Prep plates under even open-sky light:</strong> Soft overcast illumination limits shadow shifts between @image_1 and @image_2. Keep focal length, horizon height, and eye-line spacing consistent across both plates.</li>
+<li><strong>Hold left-right lanes without crossovers:</strong> Blocking one hiker across the other’s body adds occlusion that can confuse faces and sleeves. Anchor one subject camera-left and the other camera-right for restrained turns and gestures.</li>
+<li><strong>Tie spoken beats to wardrobe anchors:</strong> Always-on two-channel stereo audio carries zero surcharge and has no mute toggle. Use the 22,000-character prompt budget to anchor dialogue visually—specifying that the woman in the rust-red waxed canvas jacket speaks first while gesturing uphill, followed by the man in the deep navy wool coat over ridge wind and gravel footsteps.</li>
+</ol>
+
+<figure>
+<img src="images/img-2.jpg" alt="Folded rust-red waxed canvas and deep navy wool jackets sit left of two separate daylight portrait prints—one showing a woman in the rust jacket, the other showing a man in the navy coat against overcast mountains." />
+<figcaption><em>For a new setup, match the woman’s rust jacket and the man’s navy coat to their daylight portraits. Photograph both hikers together for the start plate.</em></figcaption>
+</figure>
+
+<h2>The 480p Draft Review Checklist and Exact Credit Math</h2>
+
+<p>Because multi-subject takes can still drift, test timing and identity at 480p Draft first inside <a href="https://mixvio.ai/">MixVio’s private browser studio</a> rather than rendering straight to 1080p HD. Every 480p draft costs roughly a quarter of a 1080p render. Before upgrading, run three focused checks:</p>
+
+<ul>
+<li><strong>Midpoint frame-step scrub:</strong> Step frame by frame around 0:03–0:06 on a 10-second cut—or every five seconds on 20-to-45-second runs—during head turns. Watch for wandering hairlines, merged cheek contours, or rust fabric bleeding onto navy wool sleeves.</li>
+<li><strong>Conditional end-frame landing check:</strong> If you uploaded an end plate (@image_2), scrub the final 1.5 seconds to confirm hands, collars, and jawlines ease cleanly into the closing frame without snapping.</li>
+<li><strong>Two-pass headphone check:</strong> Watch first with closed-back headphones to confirm lip-sync tracks the active speaker, then replay with eyes closed to check whether wind or footsteps mask speech.</li>
+</ul>
+
+<p>If any check fails, adjust the plates, prompt, or duration and run a fresh 480p draft. Once a draft passes, clicking Render 1080p while the draft upgrade window is open locks that exact motion, prompt, and duration without re-rolling the seed, saving the 1080p MP4 separately while preserving the 480p draft. Editing the script or duration requires a new 480p draft.</p>
+
+<p>Under the 50% launch sale (6–311 credits vs. 11–621 list; 0 surcharge for photos or stereo audio), Render 1080p is billed separately at the 1080p rate: a 3-second draft starts at 6 credits; 5s draft (9) plus 1080p (35) equals 44 credits; 10s draft (18) plus 1080p (69) equals 87 credits; and 45s draft (78) plus 1080p (311) equals 389 credits. Every run quotes exact credits upfront, keeps uploads and renders private by default, releases reserved credits on failed runs (0 charged), and exports without a MixVio plan watermark (Free outputs are noncommercial and require available credits).</p>
+
+<h2>Choosing the Right Workflow Before You Roll</h2>
+
+<p>Reliable multi-character planning starts by matching your shot list to each route’s inputs. When your cast shares one continuous 3-to-45-second frame, prep contrasting wardrobe under even overcast light, test @image_1 and optional @image_2 at 480p in Kling 4.5 Preview, and upgrade to 1080p only after frame scrubs and headphone checks hold clean. For photo and video references with saved Elements, use Kling 4.0. For uploaded audio, choose HappyWan or Seedance 2.6. Of those two, Seedance 2.6 also supports native 4K.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-02">2 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

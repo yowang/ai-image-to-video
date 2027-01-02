@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kling 4.5 Strengths and Weaknesses: A Practical Test Guide</title>
+  <meta name="description" content="Release notes for generative video models highlight ceiling specs, yet production decisions turn on the constraints you hit once credits are on the line…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-strengths-weaknesses/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Kling 4.5 Strengths and Weaknesses: A Practical Test Guide">
+  <meta property="og:description" content="Release notes for generative video models highlight ceiling specs, yet production decisions turn on the constraints you hit once credits are on the line…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-strengths-weaknesses/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kling 4.5 Strengths and Weaknesses: A Practical Test Guide">
+  <meta name="twitter:description" content="Release notes for generative video models highlight ceiling specs, yet production decisions turn on the constraints you hit once credits are on the line…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-strengths-weaknesses/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/kling-4-5-strengths-weaknesses/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Kling 4.5 Strengths and Weaknesses: A Practical Test Guide",
+  "description": "Release notes for generative video models highlight ceiling specs, yet production decisions turn on the constraints you hit once credits are on the line…",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/kling-4-5-strengths-weaknesses/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/kling-4-5-strengths-weaknesses/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Kling 4.5 Strengths and Weaknesses: A Practical Test Guide</h1>
+          <p class="meta">Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+        </header>
+
+<p>Release notes for generative video models highlight ceiling specs, yet production decisions turn on the constraints you hit once credits are on the line. Kuaishou’s Kling 4.5 Preview ships with three standout parameters: single-pass generation from 3 to 45 whole seconds, a 22,000-character prompt ceiling, and synchronized two-channel stereo audio included on every clip. This guide translates the model’s documented controls and billing rules into a reproducible test protocol so you can judge where it fits before spending HD credits.</p>
+
+<p>Read the route specification like a line producer and a sharp profile emerges. Kling 4.5 Preview is built as a long-take specialist paired with a low-cost 480p draft workflow before 1080p HD rendering, not as an all-purpose generator for every shot type. Comparing routes inside MixVio’s private multi-model workspace lets you inspect each route’s upfront per-generation credit quote and aspect ratios before running a job; the Render 1080p upgrade appears afterward only on an eligible completed 480p draft while its upgrade window remains open.</p>
+
+<h2>Core Capabilities Worth Testing First</h2>
+
+<p>The first capability to put under a microscope is whole-second single-pass control from 3 to 45 seconds (defaulting to 5 seconds, with no auto duration). When a scripted scene calls for sustained camera movement, an uninterrupted product reveal, or a multi-line dialogue beat, generating the full arc in one continuous take lets you plan pacing without stitching multiple short renders together.</p>
+
+<p>Prompt capacity stretches to 22,000 characters, leaving room for beat-by-beat blocking, lens direction, lighting cues, live-action or 2D/3D anime styling, dialogue lines, and sound notes inside one script. Text-to-video supports seven aspect ratios—<code>auto</code>, <code>21:9</code>, <code>16:9</code> (default), <code>4:3</code>, <code>1:1</code>, <code>3:4</code>, and <code>9:16</code>—while always-on two-channel stereo audio (multilingual dialogue with lip-sync, ambient acoustics, foley, and score) runs at zero extra credit surcharge. If you want to <a href="https://mixvio.ai/models/kling-4-5">evaluate Kling 4.5 Preview’s real strengths and limits</a> directly against your own shot list, start by checking how those extended-duration controls balance against the route’s fixed boundaries.</p>
+
+<p>Image-to-video mode accepts a start photo, an optional end photo, or both, tagged with <code>@image_1</code> and <code>@image_2</code>. Uploaded stills must be JPEG, PNG, or WebP files at least 300 × 300 pixels, up to 30 MB, within a 0.4 to 2.5 aspect ratio range. Output aspect ratio automatically follows the start photo—or the end photo if you supply an end still alone—with no separate ratio override. Because matching an input ratio does not guarantee subject framing stays clean once motion begins, every image-to-video draft still requires careful framing inspection.</p>
+
+<figure>
+<img src="images/img-1.jpg" alt="Unmarked brushed-steel caliper beside a pale limestone arch on two stone blocks and a cracked translucent glass wafer resting on dark felt on a pale studio worktop" />
+<figcaption><em>Weighing Kling 4.5 Preview’s specifications on the bench: a solid stone arch spanning a wide gap illustrates its 45-second single-pass capability and included stereo audio, while the cracked glass wafer on felt marks its hard limits—480p/1080p ceiling, no mute switch, and no multi-reference packs.</em></figcaption>
+</figure>
+
+<h2>A Reproducible Test Protocol and Draft-to-HD Decision Gate</h2>
+
+<p>Longer runtimes make blind HD rendering expensive. Kling 4.5 Preview addresses that through a 480p Draft to 1080p HD workflow: every completed 480p clip acts as a low-cost proof of timing, framing, and audio cues. Clicking Render 1080p on an eligible draft locks the original motion, prompt, and duration without re-rolling the seed, saving the 1080p MP4 as a separate private file while keeping the 480p draft in your library. Changing the script or runtime requires a fresh 480p draft, and Render 1080p must be triggered while the draft upgrade window remains open.</p>
+
+<p>One billing distinction matters before your first test: MixVio displays the exact credit quote upfront, adds zero surcharge for native audio or start/end photos, and automatically releases reserved credits on failed runs (0 credits charged)—yet a completed draft with an artistic defect still consumes its draft credits. Under MixVio’s 50% launch sale, individual generations cost 6 to 311 credits (versus 11–621 list), while a draft-plus-upgrade workflow involves two separate charges:</p>
+
+<ul>
+<li><strong>3s minimum check:</strong> 6 credits at 480p Draft (11 list) for a fast framing or vocal baseline.</li>
+<li><strong>5s default take:</strong> 9 credits draft + 35 credits Render 1080p = 44 credits across both runs (18 / 69 list).</li>
+<li><strong>10s mid-length test:</strong> 18 credits draft + 69 credits Render 1080p = 87 credits across both runs (35 / 138 list).</li>
+<li><strong>45s maximum pass:</strong> 78 credits draft + 311 credits Render 1080p = 389 credits across both runs (155 / 621 list).</li>
+</ul>
+
+<p>Workspace uploads and exports remain private by default with no MixVio plan watermark, though Free-tier renders are noncommercial and still require enough credit balance to cover the live quote. For a 10-second shot, that 18-credit preview buys a concrete go/no-go decision before risking the additional 69-credit HD charge.</p>
+
+<figure>
+<img src="images/img-2.jpg" alt="Editorial illustration of a ceramic potter&#x27;s clay-coated hands shaping a spinning wet terracotta vessel on a wheel in warm afternoon workshop sunlight with backlit water droplets" />
+<figcaption><em>Illustration of a proposed stress-test setup: wet terracotta clay on a spinning wheel lets you inspect finger separation, rim continuity, wet specular highlights, backlit droplets, and wheel-hum audio cues at 480p before committing 1080p credits.</em></figcaption>
+</figure>
+
+<p>To run a reproducible test on your own account, choose a demanding craft prompt such as the ceramic workshop setup illustrated above—a potter’s hands shaping wet terracotta clay on a spinning wheel in warm afternoon sunlight with fine backlit water droplets. Hold framing, prompt text, and lighting direction constant across two durations: run a 10-second 480p draft (18 credits) first, then run a longer 25-second or 45-second 480p draft using the same setup.</p>
+
+<p>Compare the first 10 seconds closely, then inspect the longer draft against five criteria before clicking Render 1080p: clean five-finger separation during contact, a continuous clay rim without wobble, stable wet specular highlights across the vessel wall, uninterrupted ambient wheel hum, and a clear damp scrape cue whenever hand pressure shifts. Reject or simplify any draft showing fused fingers, rim distortion, or audio drift rather than paying the separate 1080p charge. If you pair <code>@image_1</code> and <code>@image_2</code> in image-to-video mode, treat interpolation drift as a risk to inspect—keeping camera height, focal length, and lighting temperature aligned between start and end stills helps keep transitions stable.</p>
+
+<h2>Hard Limits and When to Switch Routes</h2>
+
+<p>Four fixed route limits define where Kling 4.5 Preview stops and another model in the same workspace should take over:</p>
+
+<ul>
+<li><strong>480p and 1080p output ceiling:</strong> There is no 720p tier and no native 4K. When a brief requires native 4K delivery, switch to Kling 4.0 or Seedance 2.6; upscaling a 1080p export post-generation is viable only when the client accepts upscaled 4K rather than native 4K.</li>
+<li><strong>Always-on stereo audio:</strong> There is no mute or audio-off toggle. For silent plates headed to external sound post-production, strip the stereo track in your NLE or select a route with toggleable audio.</li>
+<li><strong>No multi-asset reference tools:</strong> Image-to-video stops at start and optional end photos—no 3+ image packs, no video or audio references, no middle keyframes, no named Elements, no Voice libraries, and no in-route video editing. For multi-image and video packs, saved Elements, or middle keyframes, switch to Kling 4.0; when your reference pack includes audio files alongside images and video, route to Seedance 2.6 or HappyWan.</li>
+<li><strong>Explicit integer runtimes only:</strong> Auto duration is unavailable, so every job requires a whole-second selection from 3 to 45 seconds upfront.</li>
+</ul>
+
+<h2>Go / No-Go Routing Checklist</h2>
+
+<p>Start with Kling 4.5 Preview when your brief needs a continuous 3–45 second take, a detailed script up to 22,000 characters, included stereo dialogue or foley, and an inexpensive 480p approval pass before paying for 1080p HD. Switch routes before spending credits whenever a deliverable requires native 4K masters (Kling 4.0 or Seedance 2.6), silent-only plates, or multi-file reference packs (Kling 4.0 for Elements and image-plus-video packs; Seedance 2.6 or HappyWan when audio references are part of the pack).</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-02">2 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

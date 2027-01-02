@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Transfers Cleanly from Kling 4.5 Draft Mode to Final 1080p (and What Changes)</title>
+  <meta name="description" content="Generating AI video at full high definition on the first try can burn credits quickly whenever a take misses on staging rather than sharpness—a camera push arrives…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/what-transfers-from-480p-draft-to-1080p/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="What Transfers Cleanly from Kling 4.5 Draft Mode to Final 1080p (and What Changes)">
+  <meta property="og:description" content="Generating AI video at full high definition on the first try can burn credits quickly whenever a take misses on staging rather than sharpness—a camera push arrives…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/what-transfers-from-480p-draft-to-1080p/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Transfers Cleanly from Kling 4.5 Draft Mode to Final 1080p (and What Changes)">
+  <meta name="twitter:description" content="Generating AI video at full high definition on the first try can burn credits quickly whenever a take misses on staging rather than sharpness—a camera push arrives…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/what-transfers-from-480p-draft-to-1080p/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/what-transfers-from-480p-draft-to-1080p/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What Transfers Cleanly from Kling 4.5 Draft Mode to Final 1080p (and What Changes)",
+  "description": "Generating AI video at full high definition on the first try can burn credits quickly whenever a take misses on staging rather than sharpness—a camera push arrives…",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/what-transfers-from-480p-draft-to-1080p/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/what-transfers-from-480p-draft-to-1080p/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>What Transfers Cleanly from Kling 4.5 Draft Mode to Final 1080p (and What Changes)</h1>
+          <p class="meta">Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+        </header>
+
+<p>Generating AI video at full high definition on the first try can burn credits quickly whenever a take misses on staging rather than sharpness—a camera push arrives early, a subject turns out of key light, or spoken dialogue lands off beat. Kuaishou’s <strong>Kling 4.5 Preview</strong> addresses that workflow friction with a two-stage pipeline that defaults to <strong>480p Draft</strong> for motion and timing sign-off before letting you promote a winning take to <strong>1080p HD</strong>.</p>
+
+<p>Before building a production schedule around a split pass, editors need clear boundaries on what actually transfers. Kling 4.5 Preview generates single-pass multi-shot scenes from 3 to 45 whole seconds (defaulting to 5 seconds, with no auto-duration mode), accepts prompts up to 22,000 characters, and supports both Text-to-Video and Start-plus-optional-End-Frame Image-to-Video. Separating what the upgrade locks from what still requires a full-resolution check turns Draft mode into a practical blocking stage.</p>
+
+<h2>How the 480p Draft to 1080p Upgrade Actually Works</h2>
+
+<p>In practice, the workflow stays linear: generate a 480p Draft, scrub the full clip with headphones on to evaluate pacing, framing, and timing, and promote the take through <strong>Render 1080p</strong> while the draft upgrade window remains open. Because provider upgrade windows do not stay open indefinitely, approving and upgrading promptly—rather than leaving finished drafts overnight—protects the upgrade path; expiry closes the upgrade window, not library access to your saved draft.</p>
+
+<p>When you <a href="https://mixvio.ai/models/kling-4-5">lock draft motion before triggering a 1080p Kling 4.5 render</a>, the engine refines that exact take without re-rolling the seed, saves the HD clip as a separate private MP4 alongside your 480p draft, and bills the upgrade separately at the 1080p rate. Under the 50% launch sale—with exact upfront quotes and 0 credits charged on failed runs—a 5-second default pass runs 9 credits at 480p and 35 at 1080p (44 total), scaling from 3 seconds (6 plus 21) up to 45 seconds (78 plus 311, or 389 total). Because 480p costs roughly a quarter of 1080p, running three 10-second drafts at 18 credits each and upgrading one winner at 69 credits costs 123 credits instead of 207 for three blind 1080p runs. Changing the script or duration still requires starting a new 480p draft.</p>
+
+<figure>
+  <img src="images/img-1.jpg" alt="Two prints show the same hands arranging white ranunculus in a brown ceramic vase. The right print shows the sleeve weave and vase texture more clearly." />
+  <figcaption><em>The hands hold the same pose in both prints. Compare the cuff and the speckled vase to see what finer detail can reveal.</em></figcaption>
+</figure>
+
+<h2>What Transfers Cleanly Without Re-Rolling the Seed</h2>
+
+<p>Picture a tabletop evaluation setup any creator can replicate: hands arranging white ranunculus stems in a brown ceramic vase in soft daylight. At 480p, surface texture reads softly, yet core staging choices are already clear. When you trigger <strong>Render 1080p</strong> on an approved draft, the documented locks center on motion, prompt, and duration:</p>
+
+<ul>
+  <li><strong>Subject blocking and motion trajectories:</strong> Hand arcs, posture turns, and object paths follow the draft choreography without re-rolling the seed. In Image-to-Video—using a start photo, an optional end photo, or both via @image_1 and @image_2 (JPEG, PNG, or WebP, ≥300×300 px, ≤30 MB, aspect ratio 0.4–2.5)—transitions follow the draft pass.</li>
+  <li><strong>Camera moves and framing:</strong> Push-ins, pans, and multi-beat cut timing across 3–45 seconds stay aligned with the draft. Text-to-Video keeps your chosen ratio (auto, 21:9, 16:9 default, 4:3, 1:1, 3:4, or 9:16), while Image-to-Video follows the start photo (or end photo if end-only).</li>
+  <li><strong>Prompt and exact duration:</strong> Reusing the locked prompt and whole-second length keeps beat spacing anchored to the approved take.</li>
+  <li><strong>Always-on stereo audio with HD verification:</strong> Native two-channel stereo audio stays always on at zero extra credit surcharge with no mute toggle. Timing continuity follows the locked duration, yet always-on stereo does not establish an identical soundtrack—check dialogue sync, room tone, and music cues again in HD.</li>
+  <li><strong>Private archival pairing:</strong> Both the 480p draft and 1080p render remain private by default with no MixVio plan watermarks.</li>
+</ul>
+
+<h2>What to Inspect Visually When You Upgrade to 1080p HD</h2>
+
+<p>With motion, prompt, and duration locked, 1080p focuses on surface clarity rather than restaging. In the tabletop florist illustration above, compare the petal edges, linen cuff, and speckled glaze at full size to see what finer detail can reveal. Inspect three visual layers after an upgrade:</p>
+
+<ul>
+  <li><strong>Material grain:</strong> Check whether foliage, hair, woven linen, ceramics, and brushed metal resolve into cleaner texture without adding noise.</li>
+  <li><strong>Facial detail and gaze:</strong> On medium and wide shots, inspect eyelid contours, eye catchlights, and mouth articulation during spoken lines to confirm finer edges stay natural in motion.</li>
+  <li><strong>Edge separation and highlights:</strong> Review rim light, reflective glass or glazed pottery, and foreground-to-background contrast to verify edges tighten without shifting subject placement.</li>
+</ul>
+
+<p>Art directors can use a simple optics analogy: approving the 480p draft locks every mark on set, while <strong>Render 1080p</strong> works like swapping in sharper glass along the same sightline.</p>
+
+<figure>
+  <img src="images/img-2.jpg" alt="A large black camera lens stands on walnut in front of a smaller lens on cream paper. Two shadows fall to the right." />
+  <figcaption><em>Think of 480p Draft as locking the staging geometry and Render 1080p as swapping in sharper glass without moving the actors.</em></figcaption>
+</figure>
+
+<h2>What Still Requires a Close QA Check at 1080p</h2>
+
+<p>Locking the seed cuts wasted credits, yet sharper resolution also exposes subtle flaws that 480p softens over. Play every finished 1080p MP4 at full speed rather than signing off on paused frames:</p>
+
+<ul>
+  <li><strong>Fine texture shimmer:</strong> Tight weaves, dense foliage, and bright water ripples can shimmer slightly frame-to-frame once high-frequency edges sharpen. Full-speed playback catches flicker that frame scrubbing hides.</li>
+  <li><strong>Rapid finger overlap:</strong> Overall arm blocking transfers from the draft, yet quick hand intersections around small props—trimming stems or turning pages—still warrant a frame-by-frame check for brief anatomical drift.</li>
+  <li><strong>Small labels and packaging text:</strong> Fine printed typography can still warp between passes. Anchor hero product shots with crisp start stills and inspect logo zones at full scale.</li>
+  <li><strong>Always-on audio in externally scored edits:</strong> Because Kling 4.5 Preview has no mute toggle, plan to strip the stereo track inside your NLE when cutting to an external score, and keep it active whenever on-camera dialogue stays in the cut.</li>
+</ul>
+
+<h2>When to Stay on Kling 4.5 Preview vs. Route to a Sibling Model</h2>
+
+<p>Clear spec boundaries prevent dead-end prompts. Kling 4.5 Preview outputs <strong>480p Draft</strong> and <strong>1080p HD</strong> only—no 720p tier, native 4K export, Precision Mode, middle keyframes, named Elements, or multi-file Reference-to-Video packs. For mixed briefs, <a href="https://mixvio.ai/">switching between video models inside MixVio</a> keeps upfront credit quotes and private-by-default assets in one workspace, and failed runs cost zero credits.</p>
+
+<p>Keep two routing habits in mind. First, MixVio’s general Image to Video tool defaults to <strong>HappyWan</strong>, so select <strong>Kling 4.5 Preview</strong> in the model picker for the Draft-to-1080p flow. Second, route strictly by spec:</p>
+
+<ul>
+  <li><strong>Native 4K deliverables:</strong> Route to <strong>Kling 4.0</strong> (3–30 seconds), <strong>Seedance 2.6</strong> (4–30 seconds), or <strong>Veo 3.1 Lite</strong> when a brief mandates true native 4K. MixVio’s AI Video Upscaler is only for deliveries that accept enlarged 1080p—never equate upscaling with native 4K.</li>
+  <li><strong>Saved Elements, middle keyframes, or photo-plus-video packs:</strong> Use <strong>Kling 4.0</strong>, which supports saved Elements, middle keyframes, and up to 15 files (10 photos and 5 videos, with no audio reference uploads).</li>
+  <li><strong>Combined image, video, and audio reference packs:</strong> Move to <strong>HappyWan</strong> (up to 70 files: 50 photos, 10 videos, 10 audio), <strong>Seedance 2.6</strong> (up to 50 files), or <strong>PixVerse V7</strong> (up to 40 files, up to 2K).</li>
+  <li><strong>Image and audio references only:</strong> <strong>Muse Video 2</strong> accepts up to 20 images and 5 audio files. It does not accept video references.</li>
+</ul>
+
+<h2>A Two-Step Sign-Off Routine: Before and After Render 1080p</h2>
+
+<p>Separating draft approval from final QA keeps the workflow disciplined:</p>
+
+<ul>
+  <li><strong>Before clicking Render 1080p:</strong> Confirm camera trajectory, subject blocking, and beat pacing across the full 480p draft, listen on headphones to check rough dialogue cadence, and trigger the upgrade promptly while the draft upgrade window remains open.</li>
+  <li><strong>After the 1080p MP4 finishes:</strong> Play the HD clip at full speed to inspect fabric shimmer, hand clarity, and edge stability, and check dialogue sync, room tone, and music cues again in HD before exporting to your timeline.</li>
+</ul>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-02">2 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

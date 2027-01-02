@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft-to-1080p Workflow in Kling 4.5: When to Upgrade and When to Reroll</title>
+  <meta name="description" content="The skipper says “Go.” As the word ends, you cut from the skipper’s face to a wide shot of a sailboat. In one take the boat is already gathering speed, though the…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/draft-to-1080p-upgrade-or-reroll-kling-4-5/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Draft-to-1080p Workflow in Kling 4.5: When to Upgrade and When to Reroll">
+  <meta property="og:description" content="The skipper says “Go.” As the word ends, you cut from the skipper’s face to a wide shot of a sailboat. In one take the boat is already gathering speed, though the…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/draft-to-1080p-upgrade-or-reroll-kling-4-5/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Draft-to-1080p Workflow in Kling 4.5: When to Upgrade and When to Reroll">
+  <meta name="twitter:description" content="The skipper says “Go.” As the word ends, you cut from the skipper’s face to a wide shot of a sailboat. In one take the boat is already gathering speed, though the…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/draft-to-1080p-upgrade-or-reroll-kling-4-5/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/draft-to-1080p-upgrade-or-reroll-kling-4-5/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Draft-to-1080p Workflow in Kling 4.5: When to Upgrade and When to Reroll",
+  "description": "The skipper says “Go.” As the word ends, you cut from the skipper’s face to a wide shot of a sailboat. In one take the boat is already gathering speed, though the…",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/draft-to-1080p-upgrade-or-reroll-kling-4-5/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/draft-to-1080p-upgrade-or-reroll-kling-4-5/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Draft-to-1080p Workflow in Kling 4.5: When to Upgrade and When to Reroll</h1>
+          <p class="meta">Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+        </header>
+
+<p>The skipper says “Go.” As the word ends, you cut from the skipper’s face to a wide shot of a sailboat. In one take the boat is already gathering speed, though the weave of the sail is hard to see. In another the boat sits still for a beat after the cut. Only one of those shots is worth rendering in HD.</p>
+
+<p>Keep the soft sail. That little pause in the other take makes the crew look hesitant. If you can’t trim it out without losing something you need at the end, reroll the shot at 480p.</p>
+
+<p>In Kuaishou’s Kling 4.5 Preview on MixVio, the Render 1080p option preserves the motion, prompt and duration of a completed draft without rerolling the seed. Higher resolution can bring out fine texture and cleaner edges. The crew will still take just as long to get moving.</p>
+
+<h2>Give the draft a job in the cut</h2>
+
+<p>Before you generate anything, write down what the audience needs to see on the first and last beats. For the sailing sequence, suppose the wide shot has to cover five seconds of narration. The boat should be moving to the right as soon as it appears, with the entire hull still in view when the narrator finishes.</p>
+
+<p>Five seconds at 480p Draft is the default. You can choose any whole number of seconds from 3 to 45. Set the actual length you need for the scene. A three-second test might tell you whether you like the light, but you can’t add the missing two seconds when you upgrade. If the cut is still loose, allow a little extra time at either end for trimming.</p>
+
+<p>Now consider the sailboat prints below. The upright boat on the left suits a quiet departure. The boat beside the white tray leans hard to the right in rougher water. That heel could be exactly what you want for a race. A still can tell you which mood fits the narration. To judge whether the boat moves convincingly, you need to watch what happens as it heels.</p>
+
+<figure>
+  <img src="images/img-1.jpg" alt="Two prints separated by a gold strip show an upright sailboat on blue water at left and a heeling sailboat at right, next to a white tray." />
+  <figcaption><em>Either angle can work. In the draft, watch whether the mast and hull lean together as the boat rolls.</em></figcaption>
+</figure>
+
+<h2>Five checks before you spend the HD credits</h2>
+
+<p>Play the draft once at normal speed with the preceding shot in place. Resist the urge to pause. Note the first moment that pulls your attention away from the story, then scrub the timeline on a second pass.</p>
+
+<ol>
+  <li>Check blocking. Follow the bow from the cut to the last frame you need. If the boat reverses course or slips out of frame before the line ends, reject the take.</li>
+  <li>Check structure. Step through the point of greatest heel. The foot of the mast should stay planted in the same spot on deck. If it slides across the cabin, reroll.</li>
+  <li>Check timing. Listen to the order and watch the cut. Does the wide shot carry the urgency of “go” through the first beat? Check how much usable footage remains if you trim a late start.</li>
+  <li>Check lip-sync. In the skipper’s close-up, listen for the rounded vowel in “go” and watch the lips. If the mouth forms the word well after you hear it, send that close-up back for another draft.</li>
+  <li>Check detail. Pause on the sail. A soft seam is a candidate for HD. A seam that jumps from one side of the sail to the other as it fills calls for another take.</li>
+</ol>
+
+<p>One question can help you <a href="https://mixvio.ai/models/kling-4-5">decide when to upgrade a 480p Kling 4.5 draft to 1080p HD</a>. If the picture were perfectly sharp and every event happened at precisely the same instant, would you put it in the cut? A yes means you can approve the motion. If you’d still ask the skipper to turn sooner or the camera to pull back, reroll.</p>
+
+<p>The length of the edit can change that answer. Suppose the boat gets moving half a second late, but the editor can cut to the next shot after four seconds. Trim the pause and you still have half a second to spare. If the narration really needs all five seconds over open water, that same take fails.</p>
+
+<h2>What if the detail is too small to judge?</h2>
+
+<p>Take the wooden footbridge in the print below. Imagine a slow camera move along the riverbank. At draft resolution, the grain in the planks may disappear, and the far end of the railing may look like a single dark line. How do you tell whether the bridge is holding together?</p>
+
+<p>Pick a brace near the middle of the span and follow the point where it meets the railing. Scrub back to a frame where you can see the joint clearly, then forward until you can see it again. A brief blur during the move is less worrying than a brace that comes back attached to a different post.</p>
+
+<figure>
+  <img src="images/img-2.jpg" alt="A brass loupe rests over turquoise water in a print of a wooden footbridge, with gray and white stones on the pale wood tabletop." />
+  <figcaption><em>Follow a joint in the bridge railing through the shot. Fine wood grain can wait for HD, but the joint needs to stay put.</em></figcaption>
+</figure>
+
+<p>If the joint stays hidden throughout a shot about bridge construction, you’re missing essential evidence. Ask for a closer, steadier view in a new draft. For a passing glimpse of the river in a travel film, the same uncertainty might be perfectly acceptable.</p>
+
+<h2>Make the next draft answer one question</h2>
+
+<p>Say the sailing shot passes every check except the start. Keep the framing and duration. Change the opening direction to “The boat is already under way when the shot begins, heading right at a steady speed.” Play the new take against the same narration to see if the cut still drags.</p>
+
+<p>For dialogue, allow space around the line. Kling 4.5 Preview always generates two-channel stereo audio at no extra charge. If the skipper rushes a long instruction, shorten the wording or give the speaker another second in a fresh draft. Play the revised close-up through the cut and listen for any clipped syllables.</p>
+
+<p>Once the take works, click Render 1080p promptly while the draft upgrade window is open. In <a href="https://mixvio.ai/">MixVio’s private cloud video workspace</a>, the HD render appears as a separate video and the original draft stays in your library. That gives you a reference when you drop the HD file into the same slot in your edit.</p>
+
+<p>Play through the transition once more at delivery size. Check the sail edge against the sky and the fine lines of the rigging against the water. Can you pick out the seam that looked soft in the draft?</p>
+
+<h2>What a second take actually costs</h2>
+
+<p>MixVio bills the upgrade separately at the full 1080p rate for that duration. The draft fee doesn’t count toward it. At the 50% launch discount, here’s what one completed draft followed by one HD render costs in credits.</p>
+
+<ul>
+  <li>3 seconds — 6 for the draft + 21 for HD = 27 credits.</li>
+  <li>5 seconds — 9 + 35 = 44 credits.</li>
+  <li>10 seconds — 18 + 69 = 87 credits.</li>
+  <li>15 seconds — 26 + 104 = 130 credits.</li>
+  <li>30 seconds — 52 + 207 = 259 credits.</li>
+  <li>45 seconds — 78 + 311 = 389 credits.</li>
+</ul>
+
+<p>A failed run costs zero credits. A completed take you reject still counts. Check the quote before each run, especially if you’re budgeting several alternatives.</p>
+
+<p>Going straight to HD for five seconds costs 35 credits if you get the shot in one try. For the sailing sequence, two drafts of the wide shot and one HD render cost 53 credits. If you upgrade the hesitant take before drafting and upgrading its replacement, the bill reaches 88. The 35 credits riding on that pause are a good reason to play the cut one more time with your eyes on the bow.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-02">2 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

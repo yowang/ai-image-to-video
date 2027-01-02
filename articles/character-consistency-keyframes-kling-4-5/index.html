@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keeping Characters Consistent in Kling 4.5: Start/End Frames vs. Multi-Reference Workflows</title>
+  <meta name="description" content="A traveler hears her name on a crowded platform. She turns to look back over her shoulder. For half a second, the arm of her glasses disappears into her hair. When…">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="canonical" href="https://yowang.github.io/ai-image-to-video/articles/character-consistency-keyframes-kling-4-5/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="../../sitemap.xml">
+  <meta property="og:title" content="Keeping Characters Consistent in Kling 4.5: Start/End Frames vs. Multi-Reference Workflows">
+  <meta property="og:description" content="A traveler hears her name on a crowded platform. She turns to look back over her shoulder. For half a second, the arm of her glasses disappears into her hair. When…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yowang.github.io/ai-image-to-video/articles/character-consistency-keyframes-kling-4-5/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keeping Characters Consistent in Kling 4.5: Start/End Frames vs. Multi-Reference Workflows">
+  <meta name="twitter:description" content="A traveler hears her name on a crowded platform. She turns to look back over her shoulder. For half a second, the arm of her glasses disappears into her hair. When…">
+  <meta property="og:image" content="https://yowang.github.io/ai-image-to-video/articles/character-consistency-keyframes-kling-4-5/images/img-1.jpg">
+  <meta name="twitter:image" content="https://yowang.github.io/ai-image-to-video/articles/character-consistency-keyframes-kling-4-5/images/img-1.jpg">
+  <style>
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: baseline; margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    article figure { margin: 1.6rem 0; padding: 0.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    article figure img, article img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 0 auto; }
+    article figcaption { margin-top: 0.65rem; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    article blockquote { margin: 1.3rem 0; padding: 0.8rem 1rem; background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+    article blockquote p { margin: 0; }
+    article pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    article table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; background: var(--paper); border: 1px solid var(--line); }
+    article th, article td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    article th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); background: var(--callout); }
+    .article-tags { margin-top: 0.55rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-chip { display: inline-block; padding: 0.12rem 0.55rem; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Keeping Characters Consistent in Kling 4.5: Start/End Frames vs. Multi-Reference Workflows",
+  "description": "A traveler hears her name on a crowded platform. She turns to look back over her shoulder. For half a second, the arm of her glasses disappears into her hair. When…",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://yowang.github.io/ai-image-to-video/articles/character-consistency-keyframes-kling-4-5/",
+  "author": {
+    "@type": "Organization",
+    "name": "Image to Video Notes",
+    "url": "https://yowang.github.io/ai-image-to-video/"
+  },
+  "image": "https://yowang.github.io/ai-image-to-video/articles/character-consistency-keyframes-kling-4-5/images/img-1.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Breadcrumb">
+        <a href="../../">Notes on generative video</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Articles</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <article>
+        <header>
+          <h1>Keeping Characters Consistent in Kling 4.5: Start/End Frames vs. Multi-Reference Workflows</h1>
+          <p class="meta">Published <time datetime="2027-01-02">2 January 2027</time>.</p>
+        </header>
+
+<p>A traveler hears her name on a crowded platform. She turns to look back over her shoulder. For half a second, the arm of her glasses disappears into her hair. When it comes back, she’s wearing wire rims. The portraits you supplied show the same round tortoiseshell frames, and the first and last frames of the clip look terrific. The trouble is that the audience will be looking straight at her eyes when she recognizes the voice.</p>
+
+<p>That’s the part of the shot I’d check first. Put the playhead where the far lens slips behind the bridge of her nose. Step forward until you can see both rims again. If the change lasts through the look of recognition, trimming a few frames off the tail won’t save the performance. Try a better view of that turn or a different place to cut.</p>
+
+<p>For a single glance, I’d start with Kuaishou’s Kling 4.5 Preview on MixVio. Its Image to Video mode takes a start photo and an optional end photo. That gives you two places to pin down the traveler’s appearance. You can describe what happens between them, but there’s no slot for a middle keyframe, no named Elements and no way to attach a pack of character references.</p>
+
+<p>Before you choose a model, lay out the stills you’d hand a camera crew. If you can point to the opening composition and the exact look you want to cut away from, use them as your start and end frames. I’d <a href="https://mixvio.ai/tools/reference-to-video">switch to multi-image reference-to-video routes when a scene needs more than two keyframes</a> to show everything the next shot must preserve. A profile in a reference pack shows what the traveler looks like from the side. It doesn’t tell her when to turn.</p>
+
+<p>If you need her in full profile on a particular word, split the move into two shots at that pose or use Kling 4.0’s middle keyframes. The quick test is whether you’d write a timecode on the back of the print.</p>
+
+<figure>
+  <img src="images/img-1.jpg" alt="On a sunlit pale oak desk, portraits of Mara in round tortoiseshell glasses and an olive wool coat sit beside a fan of prints showing her dark wavy hair, her brown leather satchel and a warmly lit vintage train carriage." />
+  <figcaption><em>Mara’s portraits set the start and end of the Kling 4.5 Preview shot. The fanned reference prints show what has to carry over when she boards the train.</em></figcaption>
+</figure>
+
+<h2>Choose the last frame by looking at the next shot</h2>
+
+<p>Suppose the next cut reveals her brother by a column, looking screen left. Pick an end portrait in which the traveler is already looking screen right, back at him. Leave a little room in front of her face. If her eyes are still searching at the cut, the audience may spend the reverse shot wondering who else she’s looking for.</p>
+
+<p>For the start, use a portrait from the same camera position, with her attention down on her ticket. Match the crop before uploading. The start photo sets the output aspect ratio. If the end portrait is much tighter, you’ve given the camera a move to make just as the actor has to lift her chin and turn.</p>
+
+<p>For a five-second test, give the actor one clear cue. Here’s the motion prompt I’d try.</p>
+
+<p>“Hold the camera still at eye level. Begin on @image_1. She studies the ticket for a beat. A man calls ‘Mara’ from offscreen right. Her eyes move first, then her chin lifts. She turns toward the voice and settles into @image_2. Hold her gaze for the last second. Keep the platform murmur low under the call.”</p>
+
+<p>Choose 480p Draft for this test. The only other output option is 1080p HD. Play the draft once with sound. Does she look up before he calls? If so, move the call to the opening beat and ask her to keep reading until she hears the last syllable. Kling 4.5 Preview generates two-channel stereo audio with every take at no extra charge. There’s no mute switch in the generator. For the second pass, silence playback in your editor and watch the turn on its own.</p>
+
+<h2>Follow the satchel strap across the cut</h2>
+
+<p>Take the wardrobe tray on pale oak. The olive wool trench coat gives you a broad patch of color to follow in a wide shot. The round tortoiseshell glasses matter in close-up. The weathered leather satchel tells you which way the traveler is carrying her weight. Each becomes useful at a different distance.</p>
+
+<p>Write a short continuity note you can paste into each shot description. “Olive wool trench, collar flat. Round tortoiseshell glasses sit high on the nose. The satchel strap runs from her left shoulder to her right hip. Soft overcast daylight falls from the open side of the platform.” Keep left and right relative to the actor for wardrobe. Screen directions change when you move the camera.</p>
+
+<p>Now cut from the platform wide shot to a close view as she boards. Watch where the strap crosses the lapel. If it jumps shoulders, check whether someone flipped the portrait to fix an eyeline. A horizontal flip can put her gaze exactly where you want it and move every asymmetric detail of the costume with it.</p>
+
+<figure>
+  <img src="images/img-2.jpg" alt="An olive wool trench coat, round tortoiseshell glasses and a weathered leather satchel beside two daylight portraits of the traveler on pale oak." />
+  <figcaption><em>Check the olive trench, tortoiseshell glasses and worn leather satchel against the wardrobe tray. In the two portraits, compare the shadows under the rims in soft overcast light.</em></figcaption>
+</figure>
+
+<h2>What goes in the reference pack?</h2>
+
+<p>For the boarding shot, I’d sort the reference prints on the desk by what they tell me about Mara in motion. Can I see how her dark waves fall over the glasses? Where does the brass buckle sit on her weathered brown leather satchel? If you upload her portrait first, try “Keep the glasses and hair from @Image1 as Mara steps into the warm light of the carriage.” Drop any print that contradicts the wardrobe note.</p>
+
+<p>In MixVio’s Reference to Video tool, Kling 4.0 accepts up to 15 files (10 photos and five videos) and supports saved character Elements. To supply a recording of her brother’s call, choose HappyWan (up to 70 files) or Seedance 2.6 (up to 50). Each accepts up to 10 audio files.</p>
+
+<h2>Price the retake before you approve the close-up</h2>
+
+<p>Check the exact quote in <a href="https://mixvio.ai/">MixVio’s credit-quoted creative workspace</a> before you run the test. Uploads and results stay private by default. MixVio adds no plan watermark to video exports, though Free outputs are for noncommercial use.</p>
+
+<p>At the 50% launch rates, HappyWan’s Reference to Video pricing starts at 4 credits for two seconds at 480p. That’s enough to test the step aboard. The default 10-second clip at 480p costs 18 credits.</p>
+
+<p>For the platform close-up, a five-second Kling 4.5 Preview draft at 480p costs 9 credits. Rendering that take at 1080p costs another 35, bringing the total to 44. Try two completed drafts and finish one, and you’ve spent 53 credits. A failed run costs zero. A completed take with the wrong glasses still counts.</p>
+
+<p>If you’re deciding whether to buy that second draft, put three frames side by side in your editor. Take one just before the turn, one where the far rim almost disappears and one as she settles. Cover the lower half of each face with your hand. With the smile hidden, it’s easier to spot a change in the brow line or the fit of the frames.</p>
+
+<p>Once the performance works, choose Render 1080p while the draft upgrade window is open. It saves a separate HD copy and locks the motion, prompt and duration. If Mara turns too soon or the strap jumps, revise the direction and make a fresh draft before paying for the finish.</p>
+
+<p>One last edit is worth trying before a retake. Cut to her brother on the sound of her name, then come back to Mara just as her eyes settle. You’ve hidden the awkward part of the turn. More importantly, you’ve let the audience recognize him a fraction before she does. Keep that cut if the scene plays better, even if you get a perfect turn tomorrow.</p>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Published <time datetime="2027-01-02">2 January 2027</time>. <a href="../">Browse all articles</a> · <a href="../../">Overview note</a>.</p>
+      <p>Article text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Page code is under the <a href="../../LICENSE">MIT License</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
